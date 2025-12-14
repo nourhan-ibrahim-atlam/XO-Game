@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Play the classic XO (Tic-Tac-Toe) game online. Challenge yourself with an interactive and engaging XO game with real-time scoring.">
+    <meta name="keywords" content="XO game, tic-tac-toe, online game, play XO">
+    <meta name="author" content="Nourhan Atlam">
+    <meta name="theme-color" content="#111827">
+
+    <!-- Open Graph Tags (for social media) -->
+    <meta property="og:title" content="XO Game - Play Online">
+    <meta property="og:description" content="Play the classic XO (Tic-Tac-Toe) game online. Challenge yourself with an interactive and engaging XO game.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://xo-game-app-atlam.netlify.app/">
+    <meta property="og:image" content="https://cdn-icons-png.flaticon.com/128/17417/17417480.png">
+
+    <!-- Twitter Card Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="XO Game - Play Online">
+    <meta name="twitter:description" content="Play the classic XO (Tic-Tac-Toe) game online.">
+    <meta name="twitter:image" content="https://cdn-icons-png.flaticon.com/128/17417/17417480.png">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://xo-game-app-atlam.netlify.app/">
+    <title>XO Game</title>
+
+    <!-- Icon -->
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/128/17417/17417480.png" />
+
+    <!-- Tailwind CSS -->
+    <link href="src/output.css" rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tagesschrift&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Alertify JS -->
+    <!-- JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/alertify.min.js"></script>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/alertifyjs@1.14.0/build/css/alertify.min.css"/> 
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css">
+  </head>
+  
+  <body class="bg-gray-900 font-['Tagesschrift',-system-ui] text-white h-dvh 
+    flex items-center justify-center">
+    <div class="flex items-center justify-center h-11/12 w-full tracking-wide">
+
+        <!-- Result -->
+        <div class="result w-1/3 lg:w-1/4 xl:w-1/5 flex justify-between absolute top-4 left-1/2 -translate-x-1/2">
+            <div>
+                <h2>player X</h2>
+                <p class="mt-3 text-xl text-center" id="result-x">0</p>
+            </div>
+            <div class="line-reault w-1 h-20 bg-slate-300"></div>
+            <div>
+                <h2>player O</h2>
+                <p class="mt-3 text-xl text-center" id="result-o">0</p>
+            </div>
+        </div>
+
+        <!-- Animation -->
+        <div class="absolute top-0 left-10 border-r-2 w-1 md:left-[5.5rem]
+            lg:left-[10rem] xl:left-[11.5] animate-[top-bottom-line_4s_linear_infinite]">
+        </div>
+        <i class="fa-solid fa-x text-3xl absolute top-1/5 left-6 text-yellow-400 
+            md:left-[4.5rem] lg:left-[9rem] xl:left-[10.5]  animate-[top-bottom_4s_linear_infinite]">
+        </i>
+
+        <!-- Animation -->
+        <div class="absolute bottom-0 right-10 border-l-2 w-1 md:right-[5.5rem]
+            lg:right-[10rem] xl:right-[11.5] animate-[top-bottom-line-o_4s_linear_infinite]">
+        </div>
+        <i class="fa-solid fa-o text-3xl absolute bottom-1/5 right-6 text-yellow-400 
+           xl:right-[10.5] lg:right-[9rem] md:right-[4.5rem] animate-[top-bottom-o_4s_linear_infinite]">
+        </i>
+
+        <!-- Main Content -->
+        <div id="main-content" class="grid grid-cols-1 w-2/3 mx-auto text-center
+            sm:w-3/5 md:w-1/2 lg:w-5/12 xl:mt-5">
+            <!-- Header -->
+            <header id="header" class="bg-gray-700 rounded-full mb-3 py-1">
+                <h2 id="header-title">
+                    X turn
+                </h2>
+            </header>
+
+            <!-- Main Game -->
+            <main id="main" class="flex items-center justify-center">
+
+                <!-- Rows -->
+                <div class="w-full grid grid-cols-3 gap-0 border-8 border-gray-700
+                    p-6 bg-yellow-400 rounded-2xl">
+
+                    <!-- Row 1 -->
+                    <div class="square border-r-2 border-b-2" value="0">
+                        <p>
+                        </p>
+                    </div>
+    
+                    <div class="square border-l-2 border-r-2 border-b-2" value="1">
+                        <p>
+                        </p>
+                    </div>
+    
+                    <div class="square border-l-2 border-b-2" value="2">
+                        <p>
+                        </p>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="square border-r-2 border-b-2 border-t-2" value="3">
+                        <p>
+                        </p>
+                    </div>
+    
+                    <div class="square border-2" value="4">
+                        <p>
+                        </p>
+                    </div>
+    
+                    <div class="square border-t-2 border-l-2 border-b-2" value="5">
+                        <p>
+                        </p>
+                    </div>
+    
+                    <!-- Row 3 -->
+                    <div class="square border-t-2 border-r-2" value="6">
+                        <p>
+                        </p>
+                    </div>
+    
+                    <div class="square border-2 border-b-0" value="7">
+                        <p>
+                        </p>
+                    </div>
+    
+                    <div class="square border-l-2 border-t-2" value="8">
+                        <p>
+                        </p>
+                    </div>
+                </div>
+            </main> 
+
+            <!-- Footer -->
+            <footer id="footer">
+                <button class="capitalize bg-slate-200 w-1/2 mx-auto mt-3 rounded-full 
+                    cursor-pointer py-1 text-gray-700 duration-500 hover:bg-slate-400 
+                    hover:text-gray-800" id="reast-btn">
+                    reast
+                </button>
+            </footer> 
+        </div>
+    </div>
+
+    <script src="JS/script.js"></script>
+  </body>
+</html>
